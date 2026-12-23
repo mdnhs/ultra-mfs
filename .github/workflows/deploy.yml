@@ -1,4 +1,4 @@
-name: Build & Deploy to Dokploy (GHCR)
+name: Build & Deploy (GHCR, then Dokploy)
 
 on:
   push:
@@ -41,23 +41,23 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+  # Dokploy watches the `deploy` branch through its GitHub app. That branch holds
+  # one line pointing at the image built above, so the server only pulls it, and
+  # no API key or webhook secret is needed.
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Trigger Dokploy Deployment
+      - name: Point the deploy branch at the new image
         env:
-          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
-          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
-          DOKPLOY_APPLICATION_ID: ${{ secrets.DOKPLOY_APPLICATION_ID }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "Triggering Dokploy deploy for ultra-mfs (ultramfs.raynx.ie)..."
-          if [ -z "$DOKPLOY_URL" ] || [ -z "$DOKPLOY_API_KEY" ] || [ -z "$DOKPLOY_APPLICATION_ID" ]; then
-            echo "::error::Dokploy secrets are not set (DOKPLOY_URL, DOKPLOY_API_KEY, DOKPLOY_APPLICATION_ID)."
-            exit 1
-          fi
-          curl --fail-with-body -sS -X POST "$DOKPLOY_URL/api/application.deploy" \
-            -H "x-api-key: $DOKPLOY_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d "{\"applicationId\":\"$DOKPLOY_APPLICATION_ID\"}"
-          echo "Deployment successfully triggered on Dokploy."
+          git init -q deploy && cd deploy
+          echo "FROM ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}" > Dockerfile
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Dockerfile
+          git commit -qm "Deploy ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:deploy
