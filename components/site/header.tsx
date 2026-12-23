@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -22,6 +22,21 @@ import {
 export function Header() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  // Arriving on another page jumps to its top. Without this the header would
+  // glide from its compact form to the tall one, moving the menu as it goes.
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    if (!root.hasAttribute("data-header-ready")) return
+    root.removeAttribute("data-header-ready")
+    const timer = setTimeout(
+      () => root.setAttribute("data-header-ready", ""),
+      300
+    )
+    return () => {
+      clearTimeout(timer)
+      root.setAttribute("data-header-ready", "")
+    }
+  }, [pathname])
   // Smooth scrolling would otherwise move the page behind the open menu.
   const lenis = useLenis()
   useEffect(() => {

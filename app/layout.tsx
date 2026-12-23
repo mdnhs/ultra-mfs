@@ -5,6 +5,7 @@ import "./globals.css"
 import { cn } from "@/lib/utils"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
+import { PreloadHeroes } from "@/components/site/preload-heroes"
 import { SmoothScroll } from "@/components/site/smooth-scroll"
 
 // Runs before React does, so a reload part-way down the page paints the solid
@@ -37,6 +38,11 @@ const headerScrollScript = `(function () {
     setTimeout(function () {
       root.setAttribute("data-header-ready", "")
     }, 300)
+    // The hero entrance is for opening the site. Once it has played, later
+    // pages show their heroes straight away.
+    setTimeout(function () {
+      root.setAttribute("data-entered", "")
+    }, 1600)
   })
 })()`
 
@@ -67,6 +73,7 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <SmoothScroll />
+        <PreloadHeroes />
       </body>
     </html>
   )

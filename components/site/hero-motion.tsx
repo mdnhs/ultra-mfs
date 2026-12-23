@@ -11,7 +11,7 @@ export function MaskedLine({
   return (
     <span className="-mb-[0.15em] block overflow-hidden pb-[0.15em]">
       <span
-        className="block motion-safe:animate-rise-line"
+        className="block in-data-entered:animate-none! motion-safe:animate-rise-line"
         style={{ animationDelay: `${delay}ms` }}
       >
         {children}
@@ -23,7 +23,10 @@ export function MaskedLine({
 /** Props that fade a block up as the page opens, `delay` milliseconds in. */
 export function riseIn(delay: number, className?: string) {
   return {
-    className: cn("motion-safe:animate-rise-in", className),
+    className: cn(
+      "in-data-entered:animate-none! motion-safe:animate-rise-in",
+      className
+    ),
     style: { animationDelay: `${delay}ms` },
   }
 }
