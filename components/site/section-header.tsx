@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { RisingWords } from "@/components/site/motion"
 
 export function Eyebrow({
   tone = "light",
@@ -47,12 +48,13 @@ export function SectionHeader({
     >
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <h2
+        data-words={typeof title === "string" || undefined}
         className={cn(
           "text-3xl leading-[1.15] font-extrabold tracking-[-0.015em] sm:text-[44px]",
           tone === "dark" && "text-white"
         )}
       >
-        {title}
+        {typeof title === "string" ? <RisingWords text={title} /> : title}
       </h2>
       {description && (
         <p

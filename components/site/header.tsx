@@ -34,7 +34,7 @@ export function Header() {
     <header
       // Transparent over the hero, solid once the page has moved under it.
       // The data attributes on <html> come from the script in the root layout.
-      className="fixed inset-x-0 top-0 z-40 px-5 text-white sm:px-6 in-data-header-ready:transition-colors in-data-header-ready:duration-300 in-data-scrolled:bg-navy-900/95 in-data-scrolled:shadow-lg in-data-scrolled:backdrop-blur"
+      className="fixed inset-x-0 top-0 z-40 px-5 text-white in-data-header-ready:transition-colors in-data-header-ready:duration-300 in-data-scrolled:bg-navy-900/95 in-data-scrolled:shadow-lg in-data-scrolled:backdrop-blur sm:px-6"
     >
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 py-7 in-data-header-ready:transition-[padding] in-data-header-ready:duration-300 in-data-scrolled:py-3">
         <Link href="/">
@@ -59,7 +59,7 @@ export function Header() {
                 href={link.href}
                 aria-current={link.href === pathname ? "page" : undefined}
                 className={cn(
-                  "py-2 text-[15px] leading-normal font-medium transition-colors hover:text-gold-300",
+                  "relative py-2 text-[15px] leading-normal font-medium transition-colors after:absolute after:inset-x-0 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold-300 after:transition-[scale] after:duration-300 hover:text-gold-300 hover:after:scale-x-100",
                   current ? "text-gold-300" : "text-white/80"
                 )}
               >

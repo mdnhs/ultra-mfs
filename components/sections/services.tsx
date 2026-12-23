@@ -42,15 +42,15 @@ export function Services() {
         {services.map((service) => (
           <li
             key={service.title}
-            className="relative overflow-hidden rounded-[20px] border bg-card shadow-[0_16px_40px_rgb(10_23_41/0.06)] transition-colors hover:border-gold-500"
+            className="group relative overflow-hidden rounded-[20px] border bg-card shadow-[0_16px_40px_rgb(10_23_41/0.06)] transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:border-gold-500 hover:shadow-[0_24px_48px_rgb(10_23_41/0.14)]"
           >
-            <div className="relative h-60">
+            <div className="relative h-60 overflow-hidden">
               <Image
                 src={service.image}
                 alt=""
                 fill
                 sizes="(min-width: 768px) 33vw, 100vw"
-                className="object-cover"
+                className="object-cover transition-[scale] duration-700 group-hover:scale-105"
               />
             </div>
             <div className="flex flex-col gap-3.5 p-7">

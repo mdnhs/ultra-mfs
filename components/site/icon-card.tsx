@@ -20,7 +20,8 @@ export function IconCard({
     <li
       className={cn(
         "relative flex flex-col gap-[18px] rounded-[20px] border bg-card p-8",
-        href && "transition-colors hover:border-gold-500",
+        "transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgb(10_23_41/0.12)]",
+        href && "hover:border-gold-500",
         className
       )}
     >

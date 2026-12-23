@@ -81,3 +81,23 @@
     @apply font-sans;
   }
 }
+
+/* Hero entrance. Plain CSS starts with the first paint; a script-driven one
+   would leave the text missing until the page had loaded its JavaScript. */
+@keyframes rise-line {
+  from {
+    translate: 0 110%;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@theme inline {
+  --animate-rise-line: rise-line 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-rise-in: rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { HeaderSpacer } from "@/components/site/header-spacer"
+import { MaskedLine, riseIn } from "@/components/site/hero-motion"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -26,7 +27,7 @@ export function PageHero({
   crumb?: string
 }) {
   return (
-    <section className="relative isolate flex min-h-[480px] bg-navy-900 flex-col px-5 text-white sm:px-6">
+    <section className="relative isolate flex min-h-[480px] flex-col bg-navy-900 px-5 text-white sm:px-6">
       <Image
         src={image}
         alt=""
@@ -76,9 +77,11 @@ export function PageHero({
           </BreadcrumbList>
         </Breadcrumb>
         <h1 className="text-5xl leading-[1.05] font-extrabold tracking-[-0.025em] sm:text-[60px]">
-          {title}
+          <MaskedLine delay={80}>{title}</MaskedLine>
         </h1>
-        <p className="max-w-[680px] text-lg leading-[1.65] text-white/80">
+        <p
+          {...riseIn(220, "max-w-[680px] text-lg leading-[1.65] text-white/80")}
+        >
           {description}
         </p>
       </div>
